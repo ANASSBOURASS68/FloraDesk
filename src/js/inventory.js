@@ -1,13 +1,7 @@
 let plants = [];
-const STORAGE_KEY = "floradesk-plants";
 
 export async function getPlants() {
     try {
-        const savedPlants = localStorage.getItem(STORAGE_KEY);
-        if (savedPlants) {
-        plants = JSON.parse(savedPlants);
-        return plants;
-}
         const res = await fetch("./plants.json");
 
         if (!res.ok) {
@@ -17,7 +11,6 @@ export async function getPlants() {
         const data = await res.json();
 
         plants = data.plants;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(plants));
 
         return plants;
 
@@ -29,12 +22,23 @@ export async function getPlants() {
 
 export function addPlant(newPlant){
     plants.push(newPlant)
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(plants));
     return plants;
 }
 
 export function updatePlant(updatedPlant) {
 const index = plants.findIndex(plant => plant.id === updatedPlant.id);
-plants[index] = updatedPlant;
+if (index !== -1) {
+        plants[index] = updatedPlant;
+    }
 return plants;
+}
+
+export function deletePlant(id) {
+    const index = plants.findIndex(plant => plant.id === id);
+
+    if (index !== -1) {
+        plants.splice(index, 1);
+    }
+
+    return plants;
 }

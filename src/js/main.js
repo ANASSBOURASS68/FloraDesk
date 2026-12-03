@@ -1,5 +1,6 @@
 import { displayPlants } from "./ui.js"
-import { getPlants,addPlant,updatePlant } from "./inventory.js";
+import { getPlants,addPlant,updatePlant,deletePlant   } from "./inventory.js";
+import {getTotalReferences,getTotalQuantity,getTotalValue} from "./kpis.js"
 
 let cardplante = document.getElementById("card-plante")
 let btnajouter = document.getElementById("btn-ajouter")
@@ -18,10 +19,17 @@ let image = document.getElementById("image")
 let mood = "add";
 let editingPlantId = null;
 
+let totalReferences = document.getElementById("total-references")
+let totalQuantity = document.getElementById("total-quantity")
+let totalValue = document.getElementById("total-value")
+
 
 async function init(){
     const plants = await getPlants();
-    displayPlants(plants,cardplante,prepareUpdate)
+    totalReferences.textContent=getTotalReferences(plants);
+    totalQuantity.textContent = getTotalQuantity(plants);
+    totalValue.textContent = getTotalValue(plants);
+    displayPlants(plants,cardplante,prepareUpdate,handleDelete)
 }
 init()
 
@@ -59,7 +67,7 @@ formplant.addEventListener("submit", (event) => {
         updatedPlants = updatePlant(newPlant);
     }
 
-    displayPlants(updatedPlants, cardplante, prepareUpdate);
+    displayPlants(updatedPlants, cardplante, prepareUpdate,deletePlant);
 
     clearData();
 
@@ -85,7 +93,6 @@ function clearData(){
 function prepareUpdate(plant) {
     mood = "update";
     editingPlantId = plant.id;
-    editingPlantId = plant.id;
     inputName.value = plant.name;
     scientificName.value = plant.scientificName;
     category.value = plant.category;
@@ -96,4 +103,24 @@ function prepareUpdate(plant) {
     image.value = plant.image;
     modalplante.style.display = "flex";
     btnsubmit.textContent = "Mise A jour";
+
+    inputName.focus()
+}
+
+
+function handleDelete(plant) {
+    const confirmer = confirm(`Voulez-vous supprimer ${plant.name} ?`);
+
+    if (confirmer) {
+        const updatedPlants = deletePlant(plant.id);
+        displayPlants(updatedPlants, cardplante, prepareUpdate, handleDelete);
+        updateDashboard(updatedPlants)
+    }
+}
+
+function updateDashboard(plants){
+        totalReferences.textContent=getTotalReferences(plants);
+    totalQuantity.textContent = getTotalQuantity(plants);
+    totalValue.textContent = getTotalValue(plants);
+
 }

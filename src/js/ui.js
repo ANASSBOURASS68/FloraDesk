@@ -1,4 +1,4 @@
-export function displayPlants(plants, cardplante,onUpdate) {
+export function displayPlants(plants, cardplante,onUpdate,onDelete) {
     cardplante.textContent = "";
 
     plants.forEach(plant => {
@@ -98,13 +98,8 @@ export function displayPlants(plants, cardplante,onUpdate) {
         });
 
 
-        btnDelete.addEventListener("click",()=>{
-                const confirmer = confirm(`Êtes-vous sûr de vouloir supprimer cette plante ${plant.name} ?`)
-                if(confirmer){
-                    card.remove()
-                }
-            })
+        btnDelete.addEventListener("click", () => {
+        onDelete(plant);
+        });
     });
 }
-
-
