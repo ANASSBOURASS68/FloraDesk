@@ -76,30 +76,43 @@ main {
     flex-direction: column;
     gap: 30px;
 }
-#dashboard{
-    margin-top: 20px;
-    text-align: center;
-}
-
 #card-dashboard{
-justify-content: center;
-align-items: center;
-gap: 15px;
-
+    gap: 13px;
+    padding: 13px;
 }
-
-.dashboard-card{
-    background-color: #ffffff;
-    padding: 40px;
+.dashboard-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 350px;
+    min-height: 200px;
+    padding: 30px;
+    border: 1px solid #e2ebe4;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(31, 75, 45, 0.08);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 15px;
-    width: 100%;
-    border-radius: 12px;
-    border: none;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-    max-width: 300px;
+    align-items:flex-start;
+    gap: 25px;
+}
+
+.dashboard-card p {
+    font-size: 16px;
+    font-weight: 600;
+    color: #647568;
+    margin: 0;
+}
+
+.dashboard-card h1 {
+    font-size: 36px;
+    font-weight: 800;
+    color: #236b43;
+    margin: 0;
+    letter-spacing: -1px;
+}
+
+.dashboard-card {
+    border-top: 4px solid #39865a;
 }
 
 
