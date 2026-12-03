@@ -23,9 +23,13 @@ let totalReferences = document.getElementById("total-references")
 let totalQuantity = document.getElementById("total-quantity")
 let totalValue = document.getElementById("total-value")
 
+let searchInput = document.getElementById("search-input");
+let categoryFilter = document.getElementById("category-filter")
+let sortPlants = document.getElementById("sort-plants")
+let plants ;
 
 async function init(){
-    const plants = await getPlants();
+    plants = await getPlants();
     totalReferences.textContent=getTotalReferences(plants);
     totalQuantity.textContent = getTotalQuantity(plants);
     totalValue.textContent = getTotalValue(plants);
@@ -67,8 +71,8 @@ formplant.addEventListener("submit", (event) => {
         updatedPlants = updatePlant(newPlant);
     }
 
-    displayPlants(updatedPlants, cardplante, prepareUpdate,deletePlant);
-
+    applyFilters();
+    updateDashboard(updatedPlants)
     clearData();
 
     mood = "add";
@@ -113,7 +117,7 @@ function handleDelete(plant) {
 
     if (confirmer) {
         const updatedPlants = deletePlant(plant.id);
-        displayPlants(updatedPlants, cardplante, prepareUpdate, handleDelete);
+        applyFilters();
         updateDashboard(updatedPlants)
     }
 }
@@ -124,3 +128,60 @@ function updateDashboard(plants){
     totalValue.textContent = getTotalValue(plants);
 
 }
+
+
+
+
+function applyFilters(){
+    let searchImp = searchInput.value.toLowerCase()
+
+    let filteredPlants = plants.slice();
+    
+    let selectedCategory = categoryFilter.value;
+
+    let selectedSort = sortPlants.value;
+
+    if(selectedCategory !== "all"){
+
+        filteredPlants = filteredPlants.filter(plant=>{
+
+            return   plant.category === selectedCategory
+        })
+}
+filteredPlants = filteredPlants.filter(plant => {
+
+return plant.name.toLowerCase().includes(searchImp) || plant.scientificName.toLowerCase().includes(searchImp)
+})
+    if(selectedSort === "name-asc"){
+    filteredPlants = filteredPlants.sort((a,b) =>{
+    return a.name.localeCompare(b.name);
+    })
+}else if(selectedSort === "name-desc"){
+filteredPlants = filteredPlants.sort((a,b) =>{
+    return b.name.localeCompare(a.name);
+    })
+}else if(selectedSort === "price-asc"){
+    filteredPlants = filteredPlants.sort((a,b) =>{
+        return a.price - b.price ;
+    })
+}else if(selectedSort === "price-desc"){
+filteredPlants = filteredPlants.sort((a,b) =>{
+        return b.price - a.price ;
+    })
+}else if(selectedSort === "quantity") {
+    filteredPlants = filteredPlants.sort((a,b) =>{
+        return a.quantity - b.quantity ;
+    })
+}
+displayPlants(filteredPlants, cardplante, prepareUpdate, handleDelete);
+}
+
+searchInput.addEventListener("input",function(){
+    applyFilters()
+})
+categoryFilter.addEventListener("change",function(){
+    applyFilters()
+})
+sortPlants.addEventListener("change",function(){
+    applyFilters()
+})
