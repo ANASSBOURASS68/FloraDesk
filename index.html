@@ -67,28 +67,29 @@
 
         <section id="meteo" class="w-full">
             <div class="input flex flex-col sm:flex-row">
-                <input type="text" placeholder="Entrez une ville...">
+                <input id="input-rechercheville" type="text" placeholder="Entrez une ville...">
                 <button id="btnrecherche">Recherche</button>
             </div>
+            <p id="error-message"></p>
             <div id="container"  class="flex flex-col sm:flex-row sm:flex-wrap justify-center">
                 <div class="meteo-card">
         <h3>Température</h3>
-        <p id="temperature">-- °C</p>
+        <p id="temperature"></p>
     </div>
 
     <div class="meteo-card">
         <h3>Vitesse du vent</h3>
-        <p id="wind">-- km/h</p>
+        <p id="wind"></p>
     </div>
 
     <div class="meteo-card">
         <h3>Précipitations</h3>
-        <p id="precipitation">-- mm</p>
+        <p id="precipitation"></p>
     </div>
 
     <div class="meteo-card">
         <h3>Conseil d'arrosage</h3>
-        <p id="watering-advice">En attente des données météo...</p>
+        <p id="watering-advice"></p>
     </div>
             </div>
         </section>

@@ -1,6 +1,7 @@
 import { displayPlants } from "./ui.js"
 import { getPlants,addPlant,updatePlant,deletePlant   } from "./inventory.js";
 import {getTotalReferences,getTotalQuantity,getTotalValue} from "./kpis.js"
+import { getCity,getWeather } from "./weather.js";
 
 let cardplante = document.getElementById("card-plante")
 let btnajouter = document.getElementById("btn-ajouter")
@@ -27,6 +28,16 @@ let searchInput = document.getElementById("search-input");
 let categoryFilter = document.getElementById("category-filter")
 let sortPlants = document.getElementById("sort-plants")
 let plants ;
+
+
+let btnrechercheVille = document.getElementById("btnrecherche")
+let inputRechercheville = document.getElementById("input-rechercheville")
+let temperature = document.getElementById("temperature");
+let wind = document.getElementById("wind")
+let precipitation = document.getElementById("precipitation")
+let wateringAdvice = document.getElementById("watering-advice")  
+
+let errorMessage = document.getElementById("error-message");
 
 async function init(){
     plants = await getPlants();
@@ -184,4 +195,46 @@ categoryFilter.addEventListener("change",function(){
 })
 sortPlants.addEventListener("change",function(){
     applyFilters()
+})
+
+
+// partie meteo
+
+
+btnrechercheVille.addEventListener("click",async function(){
+    try{
+    errorMessage.textContent = "";
+
+    let input = inputRechercheville.value.trim().toLowerCase();
+
+    if (input === "") {
+            temperature.textContent = "";
+            wind.textContent = "";
+            precipitation.textContent = "";
+            wateringAdvice.textContent = "";
+            throw new Error("Veuillez saisir une ville");
+        }
+        
+    let city = await getCity(input)
+
+    let weatherData = await getWeather(city)
+    
+    temperature.textContent = weatherData.temperature_2m+ " °C";
+    
+    wind.textContent = weatherData.wind_speed_10m+ " km/h" ;
+
+    precipitation.textContent = weatherData.precipitation+ "  mm" ;
+
+    if (weatherData.precipitation > 0.5) {
+    wateringAdvice.textContent = "Réduisez l'arrosage, il pleut actuellement.";
+} else {
+    wateringAdvice.textContent = "Arrosage recommandé selon les besoins des plantes.";
+}
+    }catch(error){
+    temperature.textContent = "";
+    wind.textContent = "";
+    precipitation.textContent = "";
+    wateringAdvice.textContent = "";
+    errorMessage.textContent = error.message;
+    }
 })
