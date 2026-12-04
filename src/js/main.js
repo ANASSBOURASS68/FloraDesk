@@ -2,6 +2,7 @@ import { displayPlants } from "./ui.js"
 import { getPlants,addPlant,updatePlant,deletePlant   } from "./inventory.js";
 import {getTotalReferences,getTotalQuantity,getTotalValue} from "./kpis.js"
 import { getCity,getWeather } from "./weather.js";
+import { validatePlant } from "./validation.js";
 
 let cardplante = document.getElementById("card-plante")
 let btnajouter = document.getElementById("btn-ajouter")
@@ -38,6 +39,7 @@ let precipitation = document.getElementById("precipitation")
 let wateringAdvice = document.getElementById("watering-advice")  
 
 let errorMessage = document.getElementById("error-message");
+let validationError = document.getElementById("validation-error");
 
 async function init(){
     plants = await getPlants();
@@ -60,7 +62,6 @@ btnfermer.addEventListener("click",()=>{
 
 formplant.addEventListener("submit", (event) => {
     event.preventDefault();
-
     let newPlant = {
         id: `plt-${Date.now()}`,
         name: inputName.value,
@@ -72,6 +73,17 @@ formplant.addEventListener("submit", (event) => {
         price: Number(price.value),
         image: image.value
     };
+
+    validationError.textContent = "";
+
+    let validationMessage = validatePlant(newPlant);
+
+    if (validationMessage) {
+    validationError.textContent = validationMessage;
+    return;
+}
+
+    
 
     let updatedPlants;
 
@@ -134,7 +146,7 @@ function handleDelete(plant) {
 }
 
 function updateDashboard(plants){
-        totalReferences.textContent=getTotalReferences(plants);
+    totalReferences.textContent=getTotalReferences(plants);
     totalQuantity.textContent = getTotalQuantity(plants);
     totalValue.textContent = getTotalValue(plants);
 
